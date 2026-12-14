@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Omkar Ranjeet Dhaibar — IT Infrastructure & Operations professional. Multi-site infrastructure, network security, Microsoft 365, Intune and project delivery.">
 <meta name="theme-color" content="#07111c">
-<meta name="portfolio-version" content="3.0-webgl">
+<meta name="portfolio-version" content="4.0-portrait">
 <title>Omkar Ranjeet Dhaibar | IT Infrastructure & Operations</title>
 <style>
 :root{color-scheme:dark;--ink:#f3f7fb;--muted:#a4b5c8;--bg:#07111c;--surface:#0d1b2b;--line:#25405a;--cyan:#68e4ed;--mint:#85f5cb;--peach:#f9c0a5;--blue:#829dff;--max:1220px}
@@ -34,14 +34,41 @@ section{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:0}.sec
 @media(max-width:970px){.hero{grid-template-columns:1fr 1.05fr;gap:24px}.scene-shell{min-height:380px}#network{height:380px}}
 @media(max-width:750px){.hero{grid-template-columns:1fr;gap:23px;padding-top:31px}.scene-shell{min-height:365px}#network{height:365px}.intro{line-height:1.53}.scene-tools span{font-size:.70rem}.scene-control{font-size:.74rem;padding:7px 9px}}
 @media(max-width:370px){.scene-shell{min-height:330px}#network{height:330px}.scene-tools span{display:none}}
+
+/* Dimensional portrait: the transparent foreground is independently separated from the frame. */
+.portrait-wrap{min-width:0;margin:0;position:relative}
+.portrait-stage{position:relative;min-height:445px;perspective:1100px;cursor:grab;touch-action:pan-y;isolation:isolate;border-radius:25px}
+.portrait-stage:active{cursor:grabbing}
+.portrait-world{--portrait-x:2deg;--portrait-y:-7deg;position:absolute;inset:0;transform:rotateX(var(--portrait-x)) rotateY(var(--portrait-y));transform-style:preserve-3d;will-change:transform}
+.portrait-backplate,.portrait-frame,.portrait-halo,.portrait-ground,.portrait-image,.portrait-plate-edge{position:absolute;pointer-events:none}
+.portrait-backplate{inset:23px 9% 29px;border-radius:24px;transform:translateZ(-40px);background:radial-gradient(ellipse at 52% 43%,#235269 0,#152b3e 51%,#0c1828 93%);border:1px solid #51829a;box-shadow:13px 16px 0 #07121f,-2px 0 0 #406782,0 35px 90px #0008,inset 0 1px 1px #abd8ff55}
+.portrait-backplate::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#88d9ff13 1px,transparent 1px),linear-gradient(#88d9ff13 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse,#000,transparent 86%)}
+.portrait-halo{top:16%;left:50%;width:clamp(180px,57%,315px);aspect-ratio:1;transform:translateX(-50%) translateZ(-6px);border-radius:50%;border:2px solid #78f3fa99;box-shadow:0 0 25px #46d8e66b,inset 0 0 30px #46d8e631}
+.portrait-halo::before{content:"";position:absolute;inset:-13px;border-radius:inherit;border:1px solid #77d6e645}
+.portrait-frame{inset:45px 13% 48px;border:1px solid #5eacc577;border-radius:17px;transform:translateZ(3px);box-shadow:inset 0 0 15px #529bac1c}
+.portrait-ground{bottom:9px;left:11%;width:78%;height:75px;transform:translateZ(40px) rotateX(65deg);border-radius:50%;background:radial-gradient(ellipse,#65dfea55 0,#2c5c7b40 33%,#08172600 76%);border:1px solid #58c8dd55;box-shadow:0 0 32px #4dd6e333}
+.portrait-image{width:86%;height:99%;bottom:18px;left:7%;object-fit:contain;object-position:center bottom;transform:translateZ(68px);filter:drop-shadow(17px 15px 12px #020c1d55);user-select:none}
+.portrait-plate-edge{bottom:18px;left:12%;width:76%;height:8px;border-radius:9px;transform:translateZ(90px);background:linear-gradient(90deg,transparent,#61e6f9a6,#9aebfc, #61e6f9a6,transparent);box-shadow:0 0 18px #45d0e2a0}
+.portrait-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px;padding:0 10px}
+.portrait-tools span{font-size:.76rem;color:var(--muted)}.portrait-tools>div{display:flex;gap:6px;flex-wrap:wrap}
+.portrait-wrap figcaption{margin-top:10px;text-align:center;font-size:.73rem;color:#aabdd0}
+.lab-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:30px}
+.lab-copy h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 14px}
+.lab-copy p{color:var(--muted);max-width:390px}
+.lab-layout .scene-shell{min-height:390px}.lab-layout #network{height:390px}
+@media(max-width:970px){.portrait-stage{min-height:380px}.portrait-backplate{inset:20px 7% 27px}.portrait-frame{inset:35px 11% 42px}.portrait-image{height:96%;bottom:19px}.portrait-plate-edge{bottom:22px}.lab-layout{gap:20px}}
+@media(max-width:750px){.portrait-stage{min-height:375px}.portrait-tools{gap:8px;padding:0;justify-content:center}.portrait-tools span{width:100%;text-align:center}.portrait-image{width:90%;left:5%;bottom:15px}.portrait-backplate{inset:24px 10% 27px}.portrait-frame{inset:39px 14% 43px}.portrait-halo{width:56%;top:18%}.portrait-plate-edge{bottom:18px}.lab-layout{grid-template-columns:1fr;gap:17px}.lab-layout .scene-shell{min-height:370px}.lab-layout #network{height:370px}.lab-copy p{max-width:none}}
+@media(max-width:370px){.portrait-stage{min-height:325px}.portrait-tools>div{gap:4px}.lab-layout .scene-shell{min-height:330px}.lab-layout #network{height:330px}}
+@media(prefers-reduced-motion:reduce){.portrait-world{will-change:auto}}
+
 </style>
 </head>
 <body>
-<header class="topbar"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top" aria-label="Omkar Dhaibar home"><span class="brand-icon">OD</span> Omkar Dhaibar</a><div class="navlinks"><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Credentials</a><a class="contact-link" href="#contact">Connect</a></div></nav></header>
+<header class="topbar"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top" aria-label="Omkar Dhaibar home"><span class="brand-icon">OD</span> Omkar Dhaibar</a><div class="navlinks"><a href="#infrastructure-3d">3D lab</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Credentials</a><a class="contact-link" href="#contact">Connect</a></div></nav></header>
 <main id="top" class="wrap">
 <div class="hero">
 <div><p class="eyebrow">IT Infrastructure & Operations · Thane, India</p><h1>Omkar Ranjeet <span>Dhaibar</span></h1><p class="role">Building secure, reliable and scalable IT environments.</p><p class="intro">IT infrastructure and operations professional with 5+ years of experience in education, banking and government deployments. I deliver multi-site technology operations, network security, Microsoft 365 administration and infrastructure projects with a focus on service reliability.</p><div class="actions"><a class="btn" href="#projects">Explore projects <span class="arrow" aria-hidden="true">↗</span></a><a class="btn secondary" href="https://github.com/Omkard1" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a><a class="btn secondary" href="https://www.linkedin.com/in/omkar-dhaibar-15772a19a/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a></div></div>
-<figure class="scene-wrap"><div class="scene-shell"><div class="scene-head"><strong>Interactive 3D server environment</strong><span class="live" id="motion-state">3D preview</span></div><canvas id="network" tabindex="0" aria-label="True interactive 3D server-rack and network environment. Drag to rotate; use arrow keys to change the viewpoint and plus or minus to zoom.">A solid, conceptual server and network environment.</canvas><img class="scene-fallback" src="assets/infrastructure-v3.png" alt="Rendered 3D server room with three illuminated racks, network switches and a raised platform." width="760" height="570"><div class="scene-tools"><span id="scene-hint">Drag to rotate · zoom to inspect</span><div><button class="scene-control" id="zoom-out" title="Zoom out" aria-label="Zoom out" type="button">−</button><button class="scene-control" id="zoom-in" title="Zoom in" aria-label="Zoom in" type="button">+</button><button class="scene-control" id="reset-view" title="Reset rotation and zoom" type="button">Reset</button><button class="scene-control" id="toggle-motion" type="button" aria-pressed="false">Pause</button></div></div><noscript><p style="padding:10px 20px;color:#bbd2ee">The 3D rendered server preview is shown because JavaScript is disabled.</p></noscript></div><figcaption>Conceptual 3D infrastructure model — an illustration, not a client network topology.</figcaption></figure>
+<figure class="portrait-wrap"><div class="portrait-stage" id="portrait-stage" tabindex="0" aria-label="Interactive 3D-style portrait of Omkar Dhaibar. Drag or use arrow keys to tilt the portrait."><div class="portrait-world" id="portrait-world"><div class="portrait-backplate"></div><div class="portrait-halo"></div><div class="portrait-frame"></div><div class="portrait-ground"></div><img class="portrait-image" src="assets/omkar-portrait.webp" alt="Photo-based digital portrait of Omkar Dhaibar in a dark blue professional jacket" width="777" height="850" draggable="false" fetchpriority="high"><div class="portrait-plate-edge"></div></div></div><div class="portrait-tools"><span>Drag to tilt the portrait</span><div><button class="scene-control" id="portrait-left" type="button" title="Tilt left" aria-label="Tilt portrait left">←</button><button class="scene-control" id="portrait-right" type="button" title="Tilt right" aria-label="Tilt portrait right">→</button><button class="scene-control" id="portrait-reset" type="button">Reset</button><button class="scene-control" id="portrait-motion" type="button" aria-pressed="false">Pause</button></div></div><figcaption>Photo-based digital portrait · layered 3D depth effect</figcaption></figure>
 </div>
 <div class="metrics" aria-label="Career highlights">
 <div class="metric tilt"><strong>1,000</strong><span>Users supported across campuses</span></div>
@@ -49,6 +76,7 @@ section{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:0}.sec
 <div class="metric tilt"><strong>₹60L</strong><span>Approx. combined campus project value</span></div>
 <div class="metric tilt"><strong>50</strong><span>Police stations in a deployment project</span></div>
 </div>
+<section id="infrastructure-3d"><div class="lab-layout"><div class="lab-copy"><p class="eyebrow">Interactive infrastructure lab</p><h2>Explore a 3D server environment.</h2><p>Rotate and zoom a conceptual model of server racks, network switches and connected devices.</p></div><figure class="scene-wrap"><div class="scene-shell"><div class="scene-head"><strong>Interactive 3D server environment</strong><span class="live" id="motion-state">3D preview</span></div><canvas id="network" tabindex="0" aria-label="True interactive 3D server-rack and network environment. Drag to rotate; use arrow keys to change the viewpoint and plus or minus to zoom.">A solid, conceptual server and network environment.</canvas><img class="scene-fallback" src="assets/infrastructure-v3.png" alt="Rendered 3D server room with three illuminated racks, network switches and a raised platform." width="760" height="570"><div class="scene-tools"><span id="scene-hint">Drag to rotate · zoom to inspect</span><div><button class="scene-control" id="zoom-out" title="Zoom out" aria-label="Zoom out" type="button">−</button><button class="scene-control" id="zoom-in" title="Zoom in" aria-label="Zoom in" type="button">+</button><button class="scene-control" id="reset-view" title="Reset rotation and zoom" type="button">Reset</button><button class="scene-control" id="toggle-motion" type="button" aria-pressed="false">Pause</button></div></div><noscript><p style="padding:10px 20px;color:#bbd2ee">The 3D rendered server preview is shown because JavaScript is disabled.</p></noscript></div><figcaption>Conceptual 3D infrastructure model — an illustration, not a client network topology.</figcaption></figure></div></section>
 <section id="expertise"><div class="section-head"><div><p class="eyebrow">Technical expertise</p><h2>Infrastructure to operations.</h2></div><p>Hands-on engineering, administration and service delivery across complex IT environments.</p></div><div class="grid">
 <article class="card tilt"><div class="skill-title"><span class="glyph" aria-hidden="true">N</span><h3>Infrastructure & network security</h3></div><p>Firewall policy management, VLANs, LAN/WAN, wireless networks, VPN, CCTV/NVR and infrastructure monitoring.</p><div class="tags"><span class="tag">Sophos</span><span class="tag">Netgear</span><span class="tag">D-Link</span><span class="tag">Windows Server</span><span class="tag">AD DS / DNS / DHCP / GPO</span></div></article>
 <article class="card tilt"><div class="skill-title"><span class="glyph" aria-hidden="true">M</span><h3>Identity & digital workplace</h3></div><p>Microsoft 365 administration, user onboarding and offboarding, licensing, MFA, access management and endpoint compliance.</p><div class="tags"><span class="tag">Entra ID</span><span class="tag">Intune</span><span class="tag">Exchange Online</span><span class="tag">SharePoint</span><span class="tag">Defender</span></div></article>
@@ -169,6 +197,36 @@ section{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:0}.sec
  if(window.IntersectionObserver)new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()},{threshold:.02}).observe(canvas);
  reduced.addEventListener?.('change',e=>{running=!e.matches;sync()});
  resize();shell.classList.add('scene-ready');sync();
+})();
+
+</script>
+<script>
+(() => {
+ const stage=document.getElementById('portrait-stage'),world=document.getElementById('portrait-world'),pause=document.getElementById('portrait-motion'),left=document.getElementById('portrait-left'),right=document.getElementById('portrait-right'),reset=document.getElementById('portrait-reset');
+ if(!stage||!world)return;
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ let running=!media.matches,visible=true,drag=false,hovering=false,frame=0,last=0,phase=0,yaw=-7,pitch=2,lx=0,ly=0;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ function apply(y=yaw,p=pitch){world.style.setProperty('--portrait-y',y+'deg');world.style.setProperty('--portrait-x',p+'deg')}
+ function tick(t){frame=0;if(!running||!visible)return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+   if(!drag&&!hovering){phase+=dt;apply(yaw+9*Math.sin(phase*.78),pitch+3*Math.cos(phase*.66))}frame=requestAnimationFrame(tick)
+ }
+ function sync(){pause.textContent=running?'Pause':'Play';pause.setAttribute('aria-pressed',String(!running));if(running&&visible&&!frame){last=0;frame=requestAnimationFrame(tick)}else if((!running||!visible)&&frame){cancelAnimationFrame(frame);frame=0}apply()}
+ function manual(){running=false;hovering=false;sync()}
+ function rotate(amount){manual();yaw=clamp(yaw+amount,-23,23);apply()}
+ left.addEventListener('click',()=>rotate(-9));right.addEventListener('click',()=>rotate(9));
+ reset.addEventListener('click',()=>{yaw=-7;pitch=2;phase=0;apply()});
+ pause.addEventListener('click',()=>{running=!running;sync()});
+ stage.addEventListener('pointerdown',e=>{manual();drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
+ stage.addEventListener('pointermove',e=>{
+  if(drag){yaw=clamp(yaw+(e.clientX-lx)*.12,-23,23);pitch=clamp(pitch-(e.clientY-ly)*.12,-13,13);lx=e.clientX;ly=e.clientY;apply();return}
+  if(e.pointerType==='mouse'&&!media.matches&&running){const r=stage.getBoundingClientRect();hovering=true;apply(clamp((e.clientX-r.left-r.width/2)/r.width*33,-17,17),clamp(-(e.clientY-r.top-r.height/2)/r.height*19,-10,10))}
+ });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,()=>{drag=false});
+ stage.addEventListener('pointerleave',()=>{hovering=false;apply()});
+ stage.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();manual();if(e.key==='ArrowLeft')yaw=clamp(yaw-8,-23,23);if(e.key==='ArrowRight')yaw=clamp(yaw+8,-23,23);if(e.key==='ArrowUp')pitch=clamp(pitch+4,-13,13);if(e.key==='ArrowDown')pitch=clamp(pitch-4,-13,13);if(e.key==='Home'){yaw=-7;pitch=2}apply()});
+ if(window.IntersectionObserver)new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()},{threshold:.02}).observe(stage);
+ media.addEventListener?.('change',e=>{running=!e.matches;sync()});sync();
 })();
 
 </script>
