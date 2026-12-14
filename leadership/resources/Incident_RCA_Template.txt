@@ -1,0 +1,21 @@
+# Incident and RCA record (blank template)
+- Ticket ID:
+- Reported by / service owner:
+- Service / location:
+- Start time / detection time:
+- Impact and affected users:
+- Urgency and priority:
+- Assigned owner and responders:
+- Acknowledgement target / actual:
+- Restoration target / actual:
+- Communications recipients and updates:
+- Timeline of evidence:
+- Immediate containment or workaround (approved):
+- Recovery steps and authorization:
+- Restoration validation and business sign-off:
+- Root cause (verified facts only):
+- Contributing conditions:
+- Corrective action / owner / due date:
+- Preventive action / owner / due date:
+- Evidence references and retention:
+- Closure approval and review date:

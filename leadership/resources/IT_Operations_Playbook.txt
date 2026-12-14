@@ -1,0 +1,39 @@
+# IT Operations Playbook
+**Demonstration template — adapt and seek organizational approval before use.**
+
+## 1. Operations and ownership
+Define business service owners, IT owners, escalation contacts, service hours, severity criteria, maintenance windows and approved systems of record.
+- Daily: review connectivity, monitoring alerts, backups, security controls, service queue and critical renewals.
+- Weekly: review incident backlog, asset discrepancies, patch status, vendor tickets and capacity trends.
+- Monthly: review SLA performance, cost forecast, risks, license usage, audit evidence and improvement actions with management.
+- Record dated evidence and an accountable owner for each action.
+
+## 2. Incident management
+1. Log the incident, symptom, impact, affected users/site, and timestamps.
+2. Rate impact and urgency using the approved priority matrix.
+3. Acknowledge and assign an owner; communicate updates.
+4. Contain or isolate only under authorized procedures; escalate as necessary.
+5. Diagnose and execute approved recovery or workaround, considering rollback.
+6. Verify restoration with the service owner, document closure and perform RCA for significant incidents.
+Acknowledgement and restoration targets are distinct; use the signed SLA.
+
+## 3. Change management
+Describe business justification, scope, risks, testing, approvals, deployment window, communication and documented rollback. Verify the change and record post-implementation review. Emergency changes require the organization's emergency approval and retrospective process.
+
+## 4. Access lifecycle
+Use approved requests and role-based access. Check identity, license, MFA, least privilege, device/asset authorization and handover evidence. Offboarding: follow HR notification, approved data retention/transfer, disable access and revoke sessions, recover assets and update licenses/inventory. Validate closure without sharing credentials.
+
+## 5. Asset lifecycle
+Create unique IDs; record procurement, receiving, configuration, allocation, change/repair and decommissioning evidence. Reconcile the asset register with authorized management tools. Use approved sanitization and e-waste processes.
+
+## 6. Backup and disaster recovery
+Map critical services and owner-approved RPO/RTO. Maintain separate protected backup copies, monitor backup health, test recovery in an isolated environment, verify integrity and document corrective actions.
+
+## 7. Security and compliance
+Use baseline controls appropriate to the environment: patching, encryption, identity security, least privilege, segmentation, monitoring and approved escalation. Avoid broad policy bypasses. Validate exceptions, emergency access and policy changes with the business and security owners.
+
+## 8. Vendor governance
+Document requirements and BOQ, comparable quotations, technical qualification, lifecycle cost, delivery/acceptance, purchase approval, warranty, SLA and AMC renewal tracking. Keep sensitive vendor details and pricing in the approved system.
+
+## 9. Reporting
+Specify measurement period, source, definition, owner, target, actual, variance and corrective action. Review reported metrics against source records.

@@ -1,0 +1,41 @@
+// Tests simulation and rendered-panel logic without requiring a browser.
+const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path"),assert=require("node:assert/strict");
+const el=new Map();
+function node(id){if(!el.has(id))el.set(id,{id,innerHTML:"",textContent:"",value:"",min:"0",max:"1000",hidden:false,disabled:false,dataset:{},children:[],setAttribute(){},querySelectorAll(){return []},appendChild(x){this.children.push(x)},scrollIntoView(){}});return el.get(id)}
+for(const [id,v] of Object.entries({"site-filter":"All sites","state-filter":"All states","rack":"compute","scenario":"wan","budget":"80","capex":"55","opex":"19","contingency":"5","renewal-window":"30","alert-filter":"All"}))node(id).value=v;
+const ctx=vm.createContext({document:{getElementById:node,createElement:id=>node(id+Math.random()),head:node("head"),hidden:false},window:{addEventListener(){},dispatchEvent(){}},location:{hash:""},requestAnimationFrame:f=>f(),Event:class{constructor(type){this.type=type}},setInterval:()=>1,clearInterval(){},console});
+const run=s=>vm.runInContext(s,ctx);
+run(fs.readFileSync(path.join(__dirname,"experience.js"),"utf8"));
+assert.equal(run("devices.length"),16);
+assert.ok(node("command-kpis").innerHTML.includes("100%"));
+assert.equal(run("fault('wan')"),true);
+assert.equal(run("fault('wan')"),false);
+run("renderOperations()");
+assert.equal(run("incidents.length"),1);
+assert.ok(node("devices-table").innerHTML.includes("Offline"));
+assert.equal(run("acknowledge('INC-101')"),true);
+assert.equal(run("ackStatus(incidents[0])"),"Met");
+assert.equal(run("restore('wan')"),true);
+assert.equal(run("incidents[0].closed"),0);
+run("fault('compute');minute=16;renderOperations()");
+assert.equal(run("ackStatus(incidents[1])"),"Breached");
+assert.equal(run("acknowledge('INC-102')"),true);
+assert.equal(run("ackStatus(incidents[1])"),"Breached");
+assert.equal(run("window.twinFaults[0]"),1);
+assert.equal(run("restore('compute');renderOperations();window.twinFaults[0]"),0);
+run("tick()");assert.equal(run("minute"),17);
+run("resetOperations()");assert.equal(run("minute"),0);assert.equal(run("incidents.length"),0);
+assert.equal(run("budgetStats(80,55,19,5).total"),77.7);assert.ok(run("budgetStats(60,55,19,5).headroom")<0);
+assert.ok(node("renewal-table").innerHTML.includes("Firewall subscription"));
+assert.ok(!node("renewal-table").innerHTML.includes("Campus network AMC"));
+node("renewal-window").value="60";run("renderManager()");assert.ok(node("renewal-table").innerHTML.includes("Campus network AMC"));
+assert.equal(run("transitionAlert(alerts[0],'Resolved')"),false);
+assert.equal(run("transitionAlert(alerts[0],'Acknowledged')"),true);
+assert.equal(run("transitionAlert(alerts[0],'Contained')"),true);
+assert.equal(run("transitionAlert(alerts[0],'Resolved')"),true);
+run("renderSecurity()");assert.ok(node("alert-detail").innerHTML.includes("Resolved"));assert.equal(node("alert-close").disabled,true);
+for(const [q,match] of [["IT experience","5+ years"],["Campus projects","₹30 lakh"],["Microsoft Intune","700 users"],["Network skills","Sophos"],["Certifications","BlueTally"],["phone number","private"],["unrecognized gibberish","reviewed answer"]])assert.ok(run("answerFAQ("+JSON.stringify(q)+")").includes(match),q);
+assert.equal(run("cases.length"),4);assert.equal(run("career.length"),5);assert.equal(run("quizData.length"),8);
+for(const page of ["command","twin","manager","security","assistant","cases","resources"]){run("openPage("+JSON.stringify(page)+")");assert.equal(node(page).hidden,false);for(const other of ["command","twin","manager","security","assistant","cases","resources"].filter(x=>x!==page))assert.equal(node(other).hidden,true)}
+assert.equal(run("twinLoaded"),true);
+console.log("PASS: device faults, incident SLA/acknowledgement, linked rack state, restore, timer, budget, renewals, alert workflow, all FAQ suggestions, public privacy checks, all seven sections and quiz data");

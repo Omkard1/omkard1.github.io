@@ -1,0 +1,29 @@
+# IT Infrastructure and Operations interview guide
+Use these as practice prompts; answer using your own confirmed experience and do not claim the simulated projects are production implementations.
+
+## 1. Introduction
+Summarize years of experience, multi-site operations, network/security and digital workplace administration, project delivery and your permanent IT leadership goal. Differentiate contractual and project-based jobs where applicable.
+
+## 2. Network and security
+- Dual WAN outage: validate scope, link and probe health, firewall route/failover, backup capacity, DNS and approved end-to-end service tests; coordinate escalation.
+- VLAN isolation: define business zones, address schemes and trunk/access mapping; validate authorized inter-zone policies and logging.
+- Firewall change: document purpose, source/destination/service, risk, approval, test and rollback.
+- Wireless troubleshooting: assess user scope, AP/controller, link, authentication, address assignment, signal and policy.
+
+## 3. Endpoint and identity
+- Onboarding and offboarding: authorized requests, least privilege, licensing, MFA, device setup, allocation, retention, revocation and inventory evidence.
+- Intune: explain enrollment, compliance, configuration profiles, supported platform differences and appropriate remediation.
+- Non-compliant endpoints: identify failed checks and validate after remediation rather than relaxing policy across the organization.
+
+## 4. IT management
+- Procurement: requirement, survey, BOQ, comparable quotations, vendor quality, price/AMC/lifecycle cost, PO, acceptance, SLA and handover.
+- Budget: distinguish CAPEX/OPEX; forecast committed and projected expense, variance, renewal and contingency; request approval for exceptions.
+- Asset discrepancies: check allocation history, approved inventory and endpoint tools, verify duplicates and reconcile.
+
+## 5. Incident, change and recovery
+- Incident: scope and priority, acknowledgement, owner, communication, containment, recovery, verification, closure and RCA.
+- Change: authorization, testing, rollback and post-change review.
+- RPO/RTO: acceptable data loss and recovery duration; actual recovery tests must validate integrity as well as timing.
+
+## 6. Case study answer structure
+Situation → responsibility → actions → factual scope/outcome → lesson. No fabricated SLA, savings or business impact. Use the website's fictional scenarios to demonstrate thinking, not as a claim of real deployment.

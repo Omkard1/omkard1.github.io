@@ -1,0 +1,8 @@
+"Reporting period","Domain","Metric","Definition","Target","Actual","Unit","Source","Owner","Variance","Corrective action","Due date"
+"","Operations","Service availability","Available time / scheduled service time","","","%","","","","",""
+"","Service desk","Acknowledgement SLA","Tickets acknowledged within target / eligible tickets","","","%","","","","",""
+"","Asset management","Inventory reconciliation","Verified assets / in-scope assets","","","%","","","","",""
+"","Security","Endpoint compliance","Compliant in-scope active endpoints / in-scope active endpoints","","","%","","","","",""
+"","Recovery","Restore test pass rate","Successful validated restore tests / tests performed","","","%","","","","",""
+"","Budget","Annual forecast variance","Approved budget minus forecast","","","INR","","","","",""
+"","Vendor management","Renewals due in 30 days","Contracts expiring within next 30 days","","","count","","","","",""
